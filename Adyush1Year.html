@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 1st Anniversary, Adyush ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-top: #1d0c18;
+      --bg-bottom: #120810;
+      --card-bg: rgba(255, 255, 255, 0.045);
+      --card-border: rgba(255, 143, 177, 0.18);
+      --pink-primary: #ff7aa2;
+      --pink-soft: #ffb3c9;
+      --gold-text: #ffd670;
+      --gold-border: rgba(255, 214, 112, 0.42);
+      --text-main: #fff5f8;
+      --text-muted: #c9aeb8;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top center, #38142b 0%, var(--bg-top) 45%, var(--bg-bottom) 100%);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
+      padding: 28px 16px 76px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg {
+      display: block;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(255, 122, 162, 0.1);
+      border: 1px solid rgba(255, 122, 162, 0.28);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      margin-bottom: 20px;
+    }
+
+    .date-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink-primary);
+      box-shadow: 0 0 10px var(--pink-primary);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.1rem, 8vw, 2.85rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .name-highlight {
+      color: var(--pink-primary);
+    }
+
+    .subtitle {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .subtitle strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Audio Player Card */
+    .player-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 36px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .album-art {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #61264b 0%, #331329 100%);
+      border: 1px solid rgba(255, 179, 201, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .heart-icon {
+      width: 24px;
+      height: 24px;
+      fill: var(--pink-soft);
+    }
+
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 8px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--pink-primary);
+      border-radius: 2px;
+      transition: height 0.2s ease;
+    }
+
+    .player-card.playing .eq-bars span:nth-child(1) { animation: eq 0.6s infinite alternate; }
+    .player-card.playing .eq-bars span:nth-child(2) { animation: eq 0.4s infinite alternate 0.15s; }
+    .player-card.playing .eq-bars span:nth-child(3) { animation: eq 0.7s infinite alternate 0.3s; }
+    .player-card.playing .eq-bars span:nth-child(4) { animation: eq 0.5s infinite alternate 0.1s; }
+
+    @keyframes eq {
+      from { height: 3px; }
+      to { height: 9px; }
+    }
+
+    .song-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .song-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      background: rgba(255, 122, 162, 0.16);
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .song-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .song-artist {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--pink-primary);
+      color: #1d0c18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(255, 122, 162, 0.45);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .play-btn:active {
+      transform: scale(0.94);
+    }
+
+    .play-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: #1d0c18;
+    }
+
+    .lyric-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--pink-soft);
+      margin-bottom: 8px;
+    }
+
+    .time-label {
+      font-style: normal;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--pink-primary), var(--pink-soft));
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+
+    .audio-hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      display: none;
+    }
+
+    .audio-hint code {
+      color: var(--pink-soft);
+      background: rgba(255, 255, 255, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Counter Section */
+    .section-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .section-header p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .section-header span {
+      color: var(--pink-soft);
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 44px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px 12px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-card.full-width {
+      grid-column: 1 / -1;
+      padding: 22px 16px;
+      background: linear-gradient(180deg, rgba(255, 122, 162, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%);
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 6.5vw, 2.25rem);
+      font-weight: 700;
+      color: var(--pink-soft);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .stat-card.full-width .stat-value {
+      color: var(--pink-primary);
+      font-size: clamp(2rem, 7.5vw, 2.5rem);
+    }
+
+    .stat-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Wrapped Monthly Section */
+    .wrapped-banner {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 179, 201, 0.14);
+    }
+
+    .wrapped-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--pink-soft);
+      background: rgba(255, 122, 162, 0.14);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+
+    .wrapped-banner h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.8rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .wrapped-banner p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .month-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .month-card.interlude {
+      background: linear-gradient(135deg, rgba(255, 122, 162, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(255, 122, 162, 0.32);
+      text-align: center;
+      padding: 18px 16px;
+    }
+
+    .month-card.interlude p {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .month-card.finale {
+      background: linear-gradient(160deg, rgba(255, 122, 162, 0.16) 0%, rgba(61, 20, 46, 0.45) 60%, rgba(255, 255, 255, 0.03) 100%);
+      border-color: rgba(255, 122, 162, 0.42);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.4);
+    }
+
+    .month-meta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--pink-primary);
+      margin-bottom: 4px;
+    }
+
+    .month-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.55rem;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .month-intro {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .chat-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .chat-gallery.single {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 260px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .chat-shot {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 179, 201, 0.22);
+      background: rgba(255, 255, 255, 0.03);
+      aspect-ratio: 3 / 4.2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chat-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .chat-shot.missing img {
+      display: none;
+    }
+
+    .shot-fallback {
+      display: none;
+      padding: 10px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .chat-shot.missing .shot-fallback {
+      display: block;
+    }
+
+    .shot-fallback code {
+      display: block;
+      margin-top: 4px;
+      color: var(--pink-soft);
+      font-size: 11px;
+    }
+
+    .month-note {
+      background: rgba(255, 122, 162, 0.08);
+      border-left: 3px solid var(--pink-primary);
+      border-radius: 0 12px 12px 0;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .month-note + .month-note {
+      margin-top: 10px;
+    }
+
+    .gold-letter {
+      margin-top: 14px;
+      background: rgba(255, 214, 112, 0.07);
+      border: 1px solid var(--gold-border);
+      border-left: 3px solid var(--gold-text);
+      border-radius: 0 14px 14px 0;
+      padding: 15px 15px;
+      color: var(--gold-text);
+      font-size: 13.5px;
+      line-height: 1.65;
+      text-shadow: 0 0 14px rgba(255, 214, 112, 0.16);
+    }
+
+    .gold-letter p + p {
+      margin-top: 12px;
+    }
+
+    .translation-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px dashed rgba(255, 179, 201, 0.24);
+      font-size: 12px;
+      font-style: italic;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .purple-chrome-box {
+      margin-top: 12px;
+      padding: 16px 15px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.14), rgba(59, 7, 100, 0.28));
+      border: 1px solid rgba(216, 180, 254, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 24px rgba(88, 28, 135, 0.28);
+    }
+
+    .purple-chrome-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.65;
+      background: linear-gradient(180deg, #ffffff 0%, #e9d5ff 28%, #a855f7 52%, #f3e8ff 76%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 6px rgba(192, 132, 252, 0.35));
+    }
+
+    .purple-chrome-text p + p {
+      margin-top: 12px;
+    }
+
+    .finale-signoff {
+      margin-top: 14px;
+      text-align: right;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--pink-soft);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="date-pill">
+        <span class="date-dot"></span>
+        <span>01.12.2025 — FOREVER &amp; ALWAYS</span>
+      </div>
+      <h1>Happy 1st Anniversary, <span class="name-highlight">Adyush❤️</span></h1>
+      <p class="subtitle">
+        Since <strong>December 1, 2025</strong>, every single second has meant more because I get to share it with you.
+      </p>
+    </section>
+
+    <!-- Music Player -->
+    <section class="player-card" id="playerCard">
+      <div class="player-top">
+        <div class="album-art">
+          <svg class="heart-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <div class="eq-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="song-info">
+          <span class="song-badge">Our Song</span>
+          <div class="song-title">Samo Po Tatusi</div>
+          <div class="song-artist">Pavell &amp; Venci Venc</div>
+        </div>
+
+        <button class="play-btn" id="playBtn" type="button" aria-label="Play or pause our song">
+          <svg id="playIcon" width="18" height="18" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pauseIcon" width="18" height="18" viewBox="0 0 24 24" style="display: none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="lyric-row">
+        <span>“Iskam da te imam, samo iskam da te imam” ❤️</span>
+        <span class="time-label" id="timeLabel">0:00</span>
+      </div>
+
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <p class="audio-hint" id="audioHint">
+        Place <code>PVV-SamoPoTatusi.mp3</code> in the same folder to play the track!
+      </p>
+
+      <audio id="audioTrack" src="PVV-SamoPoTatusi.mp3" preload="metadata" loop></audio>
+    </section>
+
+    <!-- Live Counter -->
+    <section>
+      <div class="section-header">
+        <h2>Every Measure of Our Time Together</h2>
+        <p>Counting every milestone since <span>1.12.2025</span> in real time</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value" id="yearsVal">0</div>
+          <div class="stat-label">Years Together</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-value" id="monthsVal">0</div>
+          <div class="stat-label">Months</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-value" id="weeksVal">0</div>
+          <div class="stat-label">Total Weeks</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-value" id="daysVal">0</div>
+          <div class="stat-label">Total Days</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-value" id="hoursVal">0</div>
+          <div class="stat-label">Total Hours</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-value" id="minutesVal">0</div>
+          <div class="stat-label">Total Minutes</div>
+        </div>
+
+        <div class="stat-card full-width">
+          <div class="stat-value" id="secondsVal">0</div>
+          <div class="stat-label">Total Seconds</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wrapped: 1.12.2025 - 1.12.2026 -->
+    <section id="wrapped">
+      <div class="wrapped-banner">
+        <span class="wrapped-tag">✨ Our 1.12.2025 – 1.12.2026 Wrapped</span>
+        <h2>How Our Year Unfolded</h2>
+        <p>Every month of our first year together, step by step</p>
+      </div>
+
+      <!-- December 2025 (1st Month) -->
+      <article class="month-card" id="dec-2025">
+        <div class="month-meta">December 2025 • 1st Month</div>
+        <h3 class="month-title">How It Started</h3>
+        <p class="month-intro">
+          It started like this — when you finally admitted you wanted to be with me.
+        </p>
+
+        <div class="chat-gallery">
+          <div class="chat-shot">
+            <img src="slika1.jpg" alt="Chat memory 1 from December 2025" />
+            <div class="shot-fallback">Add image<code>slika1.jpg</code></div>
+          </div>
+          <div class="chat-shot">
+            <img src="slika2.jpg" alt="Chat memory 2 from December 2025" />
+            <div class="shot-fallback">Add image<code>slika2.jpg</code></div>
+          </div>
+          <div class="chat-shot">
+            <img src="slika3.jpg" alt="Chat memory 3 from December 2025" />
+            <div class="shot-fallback">Add image<code>slika3.jpg</code></div>
+          </div>
+          <div class="chat-shot">
+            <img src="slika4.jpg" alt="Chat memory 4 from December 2025" />
+            <div class="shot-fallback">Add image<code>slika4.jpg</code></div>
+          </div>
+          <div class="chat-shot">
+            <img src="slika5.jpg" alt="Chat memory 5 from December 2025" />
+            <div class="shot-fallback">Add image<code>slika5.jpg</code></div>
+          </div>
+        </div>
+
+        <p class="month-note">
+          I asked you somewhere in November if you want to be with me but you said that you need to take some time and think so you did and then 1.12.2025 came and you said that youll be with me
+        </p>
+      </article>
+
+      <!-- January 2026 (2nd Month) -->
+      <article class="month-card" id="jan-2026">
+        <div class="month-meta">January 2026 • 2nd Month</div>
+        <h3 class="month-title">Before We Fall Asleep</h3>
+        <p class="month-note">
+          In January we started saying “I love you” more before going to sleep, making every night end on the warmest note even from afar. ❤️
+        </p>
+      </article>
+
+      <!-- February 2026 (3rd Month) -->
+      <article class="month-card" id="feb-2026">
+        <div class="month-meta">February 2026 • 3rd Month</div>
+        <h3 class="month-title">Right on My Wallpaper</h3>
+
+        <div class="chat-gallery">
+          <div class="chat-shot">
+            <img src="slika6.jpg" alt="Wallpaper memory 1 from February 2026" />
+            <div class="shot-fallback">Add image<code>slika6.jpg</code></div>
+          </div>
+          <div class="chat-shot">
+            <img src="slika7.jpg" alt="Wallpaper memory 2 from February 2026" />
+            <div class="shot-fallback">Add image<code>slika7.jpg</code></div>
+          </div>
+        </div>
+
+        <p class="month-note">
+          In February you sent me photos that I put right onto my wallpaper, keeping a piece of you on my screen every single day. ❤️
+        </p>
+      </article>
+
+      <!-- March 2026 (4th Month) -->
+      <article class="month-card" id="mar-2026">
+        <div class="month-meta">March 2026 • 4th Month</div>
+        <h3 class="month-title">Through Panic &amp; Your Birthday</h3>
+        <p class="month-note">
+          In March I had a panic attack twice and you helped me through it, and then your birthday came on March 30 when I gifted you an HTML page that almost made you cry — and I hope you liked it. ❤️
+        </p>
+      </article>
+
+      <!-- April 2026 (5th Month) -->
+      <article class="month-card" id="apr-2026">
+        <div class="month-meta">April 2026 • 5th Month</div>
+        <h3 class="month-title">5 AM, “Angel” &amp; First Call</h3>
+
+        <div class="chat-gallery single">
+          <div class="chat-shot">
+            <img src="slika10.jpg" alt="Memory from April 2026 saying angel" />
+            <div class="shot-fallback">Add image<code>slika10.jpg</code></div>
+          </div>
+        </div>
+
+        <p class="month-note">
+          In April you had a panic attack and wanted to stay home, and I waited with you until 5 or 6 in the morning (in Bulgarian time) for your grandma to wake up so you could ask her. You told me 'Angel' and it made me feel so good — and at the end of that month we also talked on a call for the very first time. ❤️
+        </p>
+      </article>
+
+      <!-- May 2026 (6th Month) -->
+      <article class="month-card" id="may-2026">
+        <div class="month-meta">May 2026 • 6th Month</div>
+        <h3 class="month-title">Calls Without Shyness &amp; My Birthday</h3>
+        <p class="month-note">
+          By May we were already used to talking on calls and no longer shy like the first time, and then my birthday came and you gave me such a sweet message. ❤️
+        </p>
+      </article>
+
+      <!-- June 2026 (7th Month) -->
+      <article class="month-card" id="jun-2026">
+        <div class="month-meta">June 2026 • 7th Month</div>
+        <h3 class="month-title">Hard Plans, Still Choosing Each Other</h3>
+        <p class="month-note">
+          In June we had some trouble with my plans to come to Bulgaria and felt sad and angry together, yet we still got along and always chose each other instead of anger or anything else. ❤️
+        </p>
+      </article>
+
+      <!-- July 2026 (8th Month) -->
+      <article class="month-card" id="jul-2026">
+        <div class="month-meta">July 2026 • 8th Month</div>
+        <h3 class="month-title">Working Hard, PUBG &amp; Holding On</h3>
+        <p class="month-note">
+          I started working in June and kept working in July to earn money for the trip to Bulgaria, and we felt sad and angry again about whether I would come at all — even though I knew I would. ❤️
+        </p>
+        <p class="month-note">
+          We played some pubg games together even tho u started to play in March I believe or somethinggg
+        </p>
+        <p class="month-note">
+          You sent me first picture of your whole body look and in bikini (ofc I won't put pictures here on site😂) but u look very beautiful on that pics
+        </p>
+        <p class="month-note">
+          Later in the middle of July u sent hot pic in panties and u r stunning asf with your face
+        </p>
+      </article>
+
+      <!-- June & July Late-Night Calls Note -->
+      <article class="month-card interlude">
+        <div class="month-meta">June &amp; July • Late-Night Calls</div>
+        <p>
+          In June and July we had so many calls and in some calls u felt asleep which was so cute🥰
+        </p>
+      </article>
+
+      <!-- Note right before August -->
+      <article class="month-card interlude">
+        <div class="month-meta">A Little Detour</div>
+        <p>
+          Idk if in July or August but i sent u first time my pic of my patka🦆
+        </p>
+      </article>
+
+      <!-- August 2026 (9th Month) -->
+      <article class="month-card" id="aug-2026">
+        <div class="month-meta">August 2026 • 9th Month</div>
+        <h3 class="month-title">Bulgaria &amp; Our First Kiss</h3>
+
+        <div class="chat-gallery">
+          <div class="chat-shot">
+            <img src="slika8.jpg" alt="Memory 1 from August 2026 in Bulgaria" />
+            <div class="shot-fallback">Add image<code>slika8.jpg</code></div>
+          </div>
+          <div class="chat-shot">
+            <img src="slika9.jpg" alt="Memory 2 from August 2026 in Bulgaria" />
+            <div class="shot-fallback">Add image<code>slika9.jpg</code></div>
+          </div>
+        </div>
+
+        <p class="month-note">
+          In August I came to Bulgaria, we saw each other in person for the first time, and we had our first kiss. ❤️
+        </p>
+        <p class="month-note">
+          U sent me a pic of u in bikini again when u were at Primorie and u look so so good on it and sooooooooo cuteeee like ughhh🥰🥰🥰
+        </p>
+        <p class="month-note">
+          You gave me a advice for a haircut and I did it and it was so goodd
+        </p>
+        <p class="month-note">
+          When I came back home from bulgaria I missed u a lot and you missed me too
+        </p>
+        <p class="month-note">
+          U sent me hot pic of your front body and ur butt, u r very beautiful there my baby, and u sent me pics of ur nails which were soooo beautifulll and when I was in Bulgaria u had nails where u put my letter L from name on it🥰❤️
+        </p>
+      </article>
+
+      <!-- September 2026 (10th Month) -->
+      <article class="month-card" id="sep-2026">
+        <div class="month-meta">September 2026 • 10th Month</div>
+        <h3 class="month-title">Missing You &amp; Falling Asleep on Call</h3>
+        <p class="month-note">
+          In September we missed each other a lot and wanted to hug and kiss each other but we continued strongly and called sometimes and u again felt asleep which was cute again🥰😂
+        </p>
+        <p class="month-note">
+          U sent me so many ur hot and beautiful pics and I sent u my patka🦆 too
+        </p>
+      </article>
+
+      <!-- October 2026 (11th Month) -->
+      <article class="month-card" id="oct-2026">
+        <div class="month-meta">October 2026 • 11th Month</div>
+        <h3 class="month-title">Still Stunning &amp; Patka Break</h3>
+        <p class="month-note">
+          Again u sent me some pics which were so beautiful and I think i haven't sent u my patka in a few weeks cuz I couldn't and I didn't did that thing I'm sorry for that ull get new ones soon😂
+        </p>
+      </article>
+
+      <!-- November 2026 (12th Month) -->
+      <article class="month-card" id="nov-2026">
+        <div class="month-meta">November 2026 • 12th Month</div>
+        <h3 class="month-title">Growing Closer &amp; Future Plans</h3>
+        <p class="month-note">
+          We are connected closer and closer, u sent me very beautiful pic with glasses and with ur very beautiful body and i sent u some pics of my patka🦆 and I'm planning to come to Bulgaria to work and everything like that
+        </p>
+      </article>
+
+      <!-- 1. December 2026 (1 Year Anniversary) -->
+      <article class="month-card finale" id="dec-2026">
+        <div class="month-meta">1. December 2026 • 1 Full Year</div>
+        <h3 class="month-title">Our 1st Anniversary</h3>
+        <p class="month-note">
+          We waited until today and made very beautiful story so everyone can see that it's our 1 year in relationship
+        </p>
+        <p class="month-note">
+          So I'm glad that you are with me 1 year and we are together and I love you so much my baby and I'll always choose u in future and be with you, cuz nothing can stop us🤗🥰😘❤️
+        </p>
+        <p class="month-note">
+          You gave me your hairtie in August when we saw eachother which im still kissing still today and every every every day believe me before sleep, I swear likeee I love to kiss it cuz it reminds me of you.
+        </p>
+
+        <div class="gold-letter">
+          <p>
+            During this one year I have seen and gotten to know quite a lot in you, and all of that actually gave me the answer to the question of whether you are the right girl for me. And the answer is yes, you definitely are. Through all our normal days, nice moments, but also arguments, I never had the feeling that I want to push you away from myself, distance myself from you, or simply give up on us. You were never boring to me, exhausting, nor did you create a feeling of pressure for me like I have to do something or like you are constantly asking something of me. Quite the opposite, next to you I feel calm and happy.
+          </p>
+          <p>
+            Through this one year I really realized how special you are and how you are truly the girl I want. You are so calm, gorgeous, super cute, and simply everything I could have wished for in a girl. I wouldn't change absolutely anything on you because everything you are, every part of your personality, and all your little things make you the person I fell in love with and whom I want next to me forever. I don't want some different version of you nor would I ever want you to change because of me. I want truly you, just the way you are, because to me you are just like that perfect.
+          </p>
+          <p>
+            And in these days it is very hard to find the right person who will suit you and you will like absolutely every detail, just like I like on you absolutely every detail about you or on you, that's why I wanted to say that I will choose you every day and be next to you because I know how hard it is to find a girl like the one you are and I will try to be the best version of myself that I can be, of course sorry when I behave badly, but know that it isn't intentional, and of course I always love you and forever my baby❤️
+          </p>
+        </div>
+
+        <p class="translation-note">
+          Btw all of this sentences are mine and chatgpt didn't made any of it, they are all from my head I only translated it from croatian to English cuz of course I want it to be perfect and dont want to make mistakes in English, but here is on Croatian my original text so you have it ahahha.
+        </p>
+
+        <div class="purple-chrome-box">
+          <div class="purple-chrome-text">
+            <p>
+              U ovih godinu dana dosta sam toga vidio i upoznao u tebi, i sve to mi je zapravo dalo odgovor na pitanje jesi li ti prava cura za mene. A odgovor je da, definitivno jesi. Kroz sve naše normalne dane, lijepe trenutke, ali i svađe, nikad nisam imao osjećaj da te želim odbiti od sebe, udaljiti se od tebe ili jednostavno odustati od nas. Nikad mi nisi bila dosadna, naporna niti si mi stvarala osjećaj pritiska kao da moram nešto raditi ili kao da mi stalno nešto tražiš. Upravo suprotno, uz tebe se osjećam mirno i sretno.
+            </p>
+            <p>
+              Kroz ovih godinu dana stvarno sam shvatio koliko si posebna i koliko si baš ti cura koju želim. Tako si mirna, prelijepa, preslatka i jednostavno sve ono što sam mogao poželjeti u curi. Ne bih promijenio apsolutno ništa na tebi jer sve što jesi, svaki dio tvoje osobnosti i sve tvoje male stvari čine te osobom u koju sam se zaljubio i koju želim uz sebe zauvijek. Ne želim neku drugačiju verziju tebe niti bih ikad htio da se mijenjaš zbog mene. Želim baš tebe, ovakvu kakva jesi, jer si mi upravo takva savršena.
+            </p>
+            <p>
+              I u današnje dane je jako teško pronaći pravu osobu koja će ti pasati i sviđati ti se apsolutno svaki detalj, kao što se meni na tebi sviđa apsolutno svaki detalj o tebi ili na tebi, zato sam htio reći da ću te birati svaki dan i biti uz tebe zato što znam koliko je teško pronaći ovakvu curu kakva si ti i potruditi ću se biti najbolja verzija sebe kakva mogu biti, naravno oprosti kada se loše ponašam, ali znaj da nije namjerno, i naravno uvijek te volim i zauvijek moja bebo❤️
+            </p>
+          </div>
+        </div>
+
+        <div class="finale-signoff">
+          Forever yours, with all my heart — happy 1 year, Adyush ❤️
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // 1. Live Relationship Counter (Start: December 1, 2025 at 00:00:00)
+    const startDate = new Date(2025, 11, 1, 0, 0, 0);
+
+    function updateCounter() {
+      const now = new Date();
+      const diffMs = Math.max(0, now - startDate);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const totalDays = Math.floor(totalHours / 24);
+      const totalWeeks = Math.floor(totalDays / 7);
+
+      let months = (now.getFullYear() - startDate.getFullYear()) * 12 + (now.getMonth() - startDate.getMonth());
+      if (now.getDate() < startDate.getDate()) {
+        months -= 1;
+      }
+      months = Math.max(0, months);
+      const years = Math.floor(months / 12);
+
+      document.getElementById('yearsVal').textContent = years.toLocaleString('en-US');
+      document.getElementById('monthsVal').textContent = months.toLocaleString('en-US');
+      document.getElementById('weeksVal').textContent = totalWeeks.toLocaleString('en-US');
+      document.getElementById('daysVal').textContent = totalDays.toLocaleString('en-US');
+      document.getElementById('hoursVal').textContent = totalHours.toLocaleString('en-US');
+      document.getElementById('minutesVal').textContent = totalMinutes.toLocaleString('en-US');
+      document.getElementById('secondsVal').textContent = totalSeconds.toLocaleString('en-US');
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    // 2. Audio Player Controls
+    const audio = document.getElementById('audioTrack');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const playerCard = document.getElementById('playerCard');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const timeLabel = document.getElementById('timeLabel');
+    const audioHint = document.getElementById('audioHint');
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          playIcon.style.display = 'none';
+          pauseIcon.style.display = 'block';
+          playerCard.classList.add('playing');
+          audioHint.style.display = 'none';
+        }).catch(() => {
+          audioHint.style.display = 'block';
+        });
+      } else {
+        audio.pause();
+        playIcon.style.display = 'block';
+        pauseIcon.style.display = 'none';
+        playerCard.classList.remove('playing');
+      }
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      timeLabel.textContent = formatTime(audio.currentTime);
+      if (audio.duration) {
+        const pct = (audio.currentTime / audio.duration) * 100;
+        progressFill.style.width = `${pct}%`;
+      }
+    });
+
+    audio.addEventListener('error', () => {
+      audioHint.style.display = 'block';
+    });
+
+    progressBar.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = progressBar.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      audio.currentTime = (clickX / rect.width) * audio.duration;
+    });
+
+    // 3. Clean Fallback for Missing Local Images
+    document.querySelectorAll('.chat-shot img').forEach((img) => {
+      img.addEventListener('error', () => {
+        img.parentElement.classList.add('missing');
+      });
+    });
+  </script>
+</body>
+</html>
